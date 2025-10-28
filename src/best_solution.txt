@@ -1,0 +1,12 @@
+Total Kontainer Digunakan: 4
+1. Kontainer 1 (Total: 95/100):
+   ● BRG001 (40)
+   ● BRG002 (55)
+2. Kontainer 2 (Total: 85/100):
+   ● BRG003 (25)
+   ● BRG004 (60)
+3. Kontainer 3 (Total: 75/100):
+   ● BRG005 (30)
+   ● BRG006 (45)
+4. Kontainer 4 (Total: 50/100):
+   ● BRG007 (50)
