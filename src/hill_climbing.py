@@ -29,15 +29,18 @@ def generate_all_neighbors(current_state, capacity, sizes):
         items_in_source = list(current_state[source_idx]) 
         for item_id in items_in_source:
             for dest_idx in range(len(current_state)):
+            # Move 1: Memindahkan ke kontainer yang sudah ada
                 if source_idx != dest_idx:
                     neighbor_state = move_item(current_state, source_idx, item_id, dest_idx)
                     heu_score = calculate_objective(neighbor_state, sizes, capacity)
                     all_neighbors.append((neighbor_state, heu_score))
+            # Move 2: Menambahkan ke kontainer baru
             dest_idx_new = len(current_state)
             neighbor_state = move_item(current_state, source_idx, item_id, dest_idx_new)
             heu_score = calculate_objective(neighbor_state, sizes, capacity)
             all_neighbors.append((neighbor_state, heu_score))
     if len(current_state) >= 2:
+        # Move 3: Menukar item antar dua kontainer
         for c1_idx in range(len(current_state)):
             for c2_idx in range(c1_idx + 1, len(current_state)):
                 for item1_id in current_state[c1_idx]:
