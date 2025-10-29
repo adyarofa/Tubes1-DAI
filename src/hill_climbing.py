@@ -1,4 +1,5 @@
 import copy
+import random
 import time
 from objective_function import calculate_objective
 
@@ -78,6 +79,66 @@ def steepest_ascent_hc(sizes, initial_state, capacity):
             print(f"[{iteration_count}] Pindah. Skor Baru: {current_heu}")
         else:
             break
+    end_time = time.process_time()
+    duration = end_time - start_time
+    print(f"Total Iterasi: {iteration_count}")
+    print(f"Durasi Pencarian: {duration:.4f} detik")
+    return current_state, objectives_history, success_objectives_history
+
+# Fungsi neighbor acak untuk Stochastic Hill Climbing
+def random_get_neighbor(state):
+    new_state = copy.deepcopy(state)
+    move_type = random.choice([1, 2])
+    if move_type == 1: # Memindahkan item ke kontainer lain atau baru
+        from_bin_idx = random.randint(0, len(new_state) - 1)
+        if not new_state[from_bin_idx]:
+            return new_state
+        item = random.choice(new_state[from_bin_idx])
+        new_state[from_bin_idx].remove(item)
+        if random.random() < 0.5 or len(new_state) == 1:
+            new_state.append([item])
+        else:
+            to_bin_idx = random.choice([i for i in range(len(new_state)) if i != from_bin_idx])
+            new_state[to_bin_idx].append(item)
+    else: # Menukar item antar dua kontainer
+        if len(new_state) < 2:
+            return new_state
+        bin1_idx = random.randint(0, len(new_state) - 1)
+        bin2_idx = random.choice([i for i in range(len(new_state)) if i != bin1_idx])
+        if not new_state[bin1_idx] or not new_state[bin2_idx]:
+            return new_state
+        item1 = random.choice(new_state[bin1_idx])
+        item2 = random.choice(new_state[bin2_idx])
+        new_state[bin1_idx].remove(item1)
+        new_state[bin2_idx].remove(item2)
+        new_state[bin1_idx].append(item2)
+        new_state[bin2_idx].append(item1)
+    new_state = [bin for bin in new_state if bin]
+    return new_state
+
+def stochastic_hc(sizes, initial_state, capacity, max_repeats=100):
+    current_state = copy.deepcopy(initial_state)
+    current_heu = calculate_objective(initial_state, sizes, capacity)
+    print(current_heu)
+    success_objectives_history = [current_heu]
+    objectives_history = [current_heu]
+    iteration_count = 0
+    start_time = time.process_time()
+    best_neighbor_state = None
+    best_neighbor_heu = current_heu
+    print(f"[{iteration_count}] State Awal. Skor: {current_heu}")
+    while iteration_count<max_repeats:
+        iteration_count += 1
+        random_neighbor_state = random_get_neighbor(current_state)
+        heu_score = calculate_objective(random_neighbor_state, sizes, capacity)
+        objectives_history.append(heu_score)
+        if heu_score < best_neighbor_heu:
+            best_neighbor_heu = heu_score
+            best_neighbor_state = random_neighbor_state
+            current_state = copy.deepcopy(best_neighbor_state)
+            current_heu = best_neighbor_heu
+            success_objectives_history.append(current_heu)
+            print(f"[{iteration_count}] Pindah. Skor Baru: {current_heu}")
     end_time = time.process_time()
     duration = end_time - start_time
     print(f"Total Iterasi: {iteration_count}")
