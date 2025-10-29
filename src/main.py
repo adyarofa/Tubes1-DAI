@@ -1,7 +1,7 @@
 import json
 from first_fit import first_fit
 from objective_function import calculate_objective
-from hill_climbing import steepest_ascent_hc, stochastic_hc
+from hill_climbing import steepest_ascent_hc, stochastic_hc, sideways_move_hc, random_restart_hc
 from visualize import visualize, plot_objectives
 
 # Load data dari JSON file, diubah jadi format yang sesuai
@@ -19,7 +19,7 @@ for i in range(3):
     print(state)
     print(calculate_objective(state, sizes, capacity))
     visualize(state, sizes, capacity, f"Initial Packing Run {i+1}")
-    state, objectives, success_objectives = stochastic_hc(sizes, state, capacity)
+    state, objectives, success_objectives = random_restart_hc(sizes, state, capacity)
     print("Best State:")
     print(state)
     print(calculate_objective(state, sizes, capacity))

@@ -144,3 +144,120 @@ def stochastic_hc(sizes, initial_state, capacity, max_repeats=100):
     print(f"Total Iterasi: {iteration_count}")
     print(f"Durasi Pencarian: {duration:.4f} detik")
     return current_state, objectives_history, success_objectives_history
+
+def sideways_move_hc(sizes, initial_state, capacity, max_repeats=10):
+    current_state = copy.deepcopy(initial_state)
+    prev_state = copy.deepcopy(initial_state)
+    current_heu = calculate_objective(initial_state, sizes, capacity)
+    print(current_heu)
+    success_objectives_history = [current_heu]
+    objectives_history = [current_heu]
+    iteration_count = 0
+    start_time = time.process_time()
+    print(f"[{iteration_count}] State Awal. Skor: {current_heu}")
+    sideways_moves = 0
+    while sideways_moves < max_repeats:
+        iteration_count += 1
+        all_neighbors = generate_all_neighbors(current_state, capacity, sizes)
+        best_neighbor_state = None
+        best_neighbor_heu = current_heu
+        found_better_neighbor = False
+        similar_neighbor_state = None
+        similar_neighbor_heu = current_heu
+        found_similar_neighbor = False
+        for neighbor_state, heu_score in all_neighbors:
+            objectives_history.append(heu_score)
+            if heu_score < best_neighbor_heu:
+                best_neighbor_heu = heu_score
+                best_neighbor_state = neighbor_state
+                found_better_neighbor = True
+            elif heu_score == best_neighbor_heu:
+                is_different = False
+                if len(neighbor_state) != len(prev_state):
+                    is_different = True
+                else:
+                    for bin1, bin2 in zip(neighbor_state, prev_state):
+                        if sorted(bin1) != sorted(bin2):
+                            is_different = True
+                            break
+                if is_different:
+                    similar_neighbor_heu = heu_score
+                    similar_neighbor_state = neighbor_state
+                    found_similar_neighbor = True
+        if found_better_neighbor:
+            current_state = copy.deepcopy(best_neighbor_state)
+            current_heu = best_neighbor_heu
+            success_objectives_history.append(current_heu)
+            print(f"[{iteration_count}] Pindah. Skor Baru: {current_heu}")
+            sideways_moves = 0
+        elif found_similar_neighbor:
+            prev_state = copy.deepcopy(current_state)
+            current_state = copy.deepcopy(similar_neighbor_state)
+            current_heu = similar_neighbor_heu
+            success_objectives_history.append(current_heu)
+            print(f"[{iteration_count}] Pindah Samping. Skor Baru: {current_heu}")
+            sideways_moves += 1
+        else:
+            break
+    end_time = time.process_time()
+    duration = end_time - start_time
+    print(f"Total Iterasi: {iteration_count}")
+    print(f"Durasi Pencarian: {duration:.4f} detik")
+    return current_state, objectives_history, success_objectives_history
+
+def random_state(sizes, capacity):
+    item_ids = list(sizes.keys())
+    random.shuffle(item_ids)
+    state = []
+    for item_id in item_ids:
+        placed = False
+        for bin in state:
+            if sum(sizes[i] for i in bin) + sizes[item_id] <= capacity:
+                bin.append(item_id)
+                placed = True
+                break
+        if not placed:
+            state.append([item_id])
+    return state
+
+def random_restart_hc(sizes, initial_state, capacity, max_restarts=10):
+    current_state = copy.deepcopy(initial_state)
+    current_heu = calculate_objective(initial_state, sizes, capacity)
+    print(current_heu)
+    success_objectives_history = [current_heu]
+    objectives_history = [current_heu]
+    iteration_count = 0
+    start_time = time.process_time()
+    print(f"[{iteration_count}] State Awal. Skor: {current_heu}")
+    restarts = 0
+    while True:
+        all_neighbors = generate_all_neighbors(current_state, capacity, sizes)
+        best_neighbor_state = None
+        best_neighbor_heu = current_heu
+        found_better_neighbor = False
+        for neighbor_state, heu_score in all_neighbors:
+            objectives_history.append(heu_score)
+            if heu_score < best_neighbor_heu:
+                best_neighbor_heu = heu_score
+                best_neighbor_state = neighbor_state
+                found_better_neighbor = True
+        if found_better_neighbor:
+            current_state = copy.deepcopy(best_neighbor_state)
+            current_heu = best_neighbor_heu
+            success_objectives_history.append(current_heu)
+            iteration_count += 1
+            print(f"[{iteration_count}] Pindah. Skor Baru: {current_heu}")
+        elif restarts < max_restarts:
+            current_state = copy.deepcopy(random_state(sizes, capacity))
+            current_heu = calculate_objective(current_state, sizes, capacity)
+            success_objectives_history.append(current_heu)
+            restarts += 1
+            iteration_count += 1
+            print(f"[{iteration_count}] Restart. Skor: {current_heu}")
+        else:
+            break
+    end_time = time.process_time()
+    duration = end_time - start_time
+    print(f"Total Iterasi: {iteration_count}")
+    print(f"Durasi Pencarian: {duration:.4f} detik")
+    return current_state, objectives_history, success_objectives_history
