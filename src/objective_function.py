@@ -1,11 +1,17 @@
-def obj_function(kapasitas, count_kontainer, kapasitas_kontainer):
+def calculate_objective(state, sizes, capacity):
+    num_bins = len(state)
+    bin_sizes = [sum(sizes[item] for item in bin) for bin in state]
+    return obj_function(capacity, num_bins, bin_sizes)
+
+def obj_function(capacity, num_bins, bin_sizes):
     overload_total = 0
     overload_penalty = 1000
-    count_kontainer_penalty = 10
+    num_bins_penalty = 10
     vacancy_rate = 0
-    vacanty_penalty = 1
-    for i in range(count_kontainer):
-        overload_total+=max(0, kapasitas_kontainer[i]-kapasitas)
-        vacancy_rate+=max(0, kapasitas-kapasitas_kontainer[i])
-    vacancy_rate/=count_kontainer*kapasitas
-    return (overload_total*overload_penalty)+(count_kontainer*count_kontainer_penalty)+(vacancy_rate*vacanty_penalty)
+    vacancy_penalty = 1
+    for i in range(num_bins):
+        overload_total+=max(0, bin_sizes[i]-capacity)
+        vacancy_rate+=max(0, capacity-bin_sizes[i])
+    vacancy_rate/=num_bins*capacity
+    output = (overload_total*overload_penalty)+(num_bins*num_bins_penalty)+(vacancy_rate*vacancy_penalty)
+    return float(f'{output:.3f}')
