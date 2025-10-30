@@ -1,8 +1,10 @@
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
+from matplotlib import patches
+import matplotlib.pyplot as plt
 
-def visualize(state, sizes, capacity, title="Packing Visualization"):
+def visualize_pack(state, sizes, capacity, title="Packing Visualization"):
     num_bins = len(state)
     
     plt.style.use('default')
@@ -46,14 +48,13 @@ def visualize(state, sizes, capacity, title="Packing Visualization"):
     plt.tight_layout()
     plt.show()
 
-def plot_objectives(objectives, title="Objective Function over Iterations", xlabel="Iterations"):
+def plot_any(any, text, x_label, y_label):
     plt.style.use('default')
-    
     plt.figure(figsize=(10, 6))
-    plt.plot(objectives, marker='o', markersize=3, linewidth=1)
-    plt.xlabel(xlabel)
-    plt.ylabel('Objective Value')
-    plt.title(title)
+    plt.plot(any)
+    plt.xlabel(x_label)
+    plt.ylabel(y_label)
+    plt.title(text)
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
     plt.show()

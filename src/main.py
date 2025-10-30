@@ -2,7 +2,7 @@ import json
 from first_fit import first_fit
 from objective_function import calculate_objective
 from genetic_algorithm import genetic_algorithm
-from visualize import visualize, plot_objectives, plot_ga_convergence, plot_ga_convergence_line
+from visualize import *
 
 with open("kontainer.json") as file:
     obj = json.load(file)
@@ -32,31 +32,19 @@ print(f"Fixed Mutation Rate: {mutation_rates[0]}")
 
 for max_iter in max_iterations_list:
     print(f"Max Iterations: {max_iter}")
-    
     run_results = []
-    
     for run in range(num_runs):
         print(f"\n--- Run {run+1}/{num_runs} ---")
-        
         state = first_fit(capacity, sizes)
-        
         print("Initial State:")
         print(state)
         initial_obj = calculate_objective(state, sizes, capacity)
         print(f"Initial Objective: {initial_obj:.4f}")
-        
-        best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm(
-            sizes, state, capacity,
-            population_size=fixed_population,
-            max_iterations=max_iter,
-            mutation_rate=mutation_rates[0]
-        )
-        
+        best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm(sizes, state, capacity, population_size=fixed_population, max_iterations=max_iter, mutation_rate=mutation_rates[0])
         print("\nBest State:")
         print(best_state)
         final_obj = calculate_objective(best_state, sizes, capacity)
         print(f"Final Objective: {final_obj:.4f}")
-        
         run_results.append({
             'initial_state': state,
             'final_state': best_state,
@@ -68,19 +56,12 @@ for max_iter in max_iterations_list:
             'avg_objectives': avg_objectives,
             'worst_objectives': worst_objectives
         })
-        
         if run == 0:
-            visualize(state, sizes, capacity, 
-                     f"Initial Packing (Pop={fixed_population}, Iter={max_iter})")
-            visualize(best_state, sizes, capacity, 
-                     f"Best Packing (Pop={fixed_population}, Iter={max_iter})")
-            
-            plot_ga_convergence(success_objectives, avg_objectives, worst_objectives,
-                              f"GA Convergence - Scatter (Pop={fixed_population}, Iter={max_iter})")
-            
-            plot_ga_convergence_line(success_objectives, avg_objectives, worst_objectives,
-                                    f"GA Convergence - Line (Pop={fixed_population}, Iter={max_iter})")
-    
+            visualize_pack(state, sizes, capacity, f"Initial Packing (Pop={fixed_population}, Iter={max_iter})")
+            visualize_pack(best_state, sizes, capacity, f"Best Packing (Pop={fixed_population}, Iter={max_iter})")
+            plot_any(objectives, "Objective Function over Generations", "Generation", "Objective Value")
+            plot_ga_convergence(success_objectives, avg_objectives, worst_objectives, f"GA Convergence - Scatter (Pop={fixed_population}, Iter={max_iter})")
+            plot_ga_convergence_line(success_objectives, avg_objectives, worst_objectives, f"GA Convergence - Line (Pop={fixed_population}, Iter={max_iter})")
     results['population_fixed'][max_iter] = run_results
 
 print("EKSPERIMEN 2: Fixed Max Iterations, Varying Population Size")
@@ -89,29 +70,17 @@ print(f"Fixed Max Iterations: {fixed_iterations}")
 print(f"Fixed Mutation Rate: {mutation_rates[0]}")
 
 for pop_size in population_sizes:
-    print(f"\n{'='*60}")
     print(f"Population Size: {pop_size}")
-    print(f"{'='*60}")
-    
     run_results = []
-    
     for run in range(num_runs):
         print(f"\n--- Run {run+1}/{num_runs} ---")
-        
         state = first_fit(capacity, sizes)
-        
         print("Initial State:")
         print(state)
         initial_obj = calculate_objective(state, sizes, capacity)
         print(f"Initial Objective: {initial_obj:.4f}")
-        
-        best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm(
-            sizes, state, capacity,
-            population_size=pop_size,
-            max_iterations=fixed_iterations,
-            mutation_rate=mutation_rates[0]
-        )
-        
+
+        best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm(sizes, state, capacity, population_size=pop_size, max_iterations=fixed_iterations, mutation_rate=mutation_rates[0])
         print("\nBest State:")
         print(best_state)
         final_obj = calculate_objective(best_state, sizes, capacity)
@@ -130,16 +99,11 @@ for pop_size in population_sizes:
         })
         
         if run == 0:
-            visualize(state, sizes, capacity, 
-                     f"Initial Packing (Pop={pop_size}, Iter={fixed_iterations})")
-            visualize(best_state, sizes, capacity, 
-                     f"Best Packing (Pop={pop_size}, Iter={fixed_iterations})")
-            
-            plot_ga_convergence(success_objectives, avg_objectives, worst_objectives,
-                              f"GA Convergence - Scatter (Pop={pop_size}, Iter={fixed_iterations})")
-            
-            plot_ga_convergence_line(success_objectives, avg_objectives, worst_objectives,
-                                    f"GA Convergence - Line (Pop={pop_size}, Iter={fixed_iterations})")
+            visualize_pack(state, sizes, capacity, f"Initial Packing (Pop={pop_size}, Iter={fixed_iterations})")
+            visualize_pack(best_state, sizes, capacity, f"Best Packing (Pop={pop_size}, Iter={fixed_iterations})")
+            plot_any(objectives, "Objective Function over Generations", "Generation", "Objective Value")
+            plot_ga_convergence(success_objectives, avg_objectives, worst_objectives, f"GA Convergence - Scatter (Pop={pop_size}, Iter={fixed_iterations})")
+            plot_ga_convergence_line(success_objectives, avg_objectives, worst_objectives, f"GA Convergence - Line (Pop={pop_size}, Iter={fixed_iterations})")
     
     results['iteration_fixed'][pop_size] = run_results
 
@@ -148,12 +112,8 @@ print(f"Fixed Population Size: {fixed_population}")
 print(f"Fixed Max Iterations: {fixed_iterations}")
 
 for mut_rate in mutation_rates:
-    print(f"\n{'='*60}")
     print(f"Mutation Rate: {mut_rate}")
-    print(f"{'='*60}")
-    
     run_results = []
-    
     for run in range(num_runs):
         print(f"\n--- Run {run+1}/{num_runs} ---")
         
@@ -189,11 +149,11 @@ for mut_rate in mutation_rates:
         })
         
         if run == 0:
-            visualize(state, sizes, capacity, 
+            visualize_pack(state, sizes, capacity, 
                      f"Initial Packing (MutRate={mut_rate})")
-            visualize(best_state, sizes, capacity, 
+            visualize_pack(best_state, sizes, capacity, 
                      f"Best Packing (MutRate={mut_rate})")
-            
+            plot_any(objectives, "Objective Function over Generations", "Generation", "Objective Value")
             plot_ga_convergence(success_objectives, avg_objectives, worst_objectives,
                               f"GA Convergence - Scatter (MutRate={mut_rate})")
             
@@ -202,9 +162,7 @@ for mut_rate in mutation_rates:
     
     results['mutation_comparison'][mut_rate] = run_results
 
-print("\n" + "="*80)
 print("SUMMARY HASIL EKSPERIMEN")
-print("="*80)
 
 print("\n--- EKSPERIMEN 1: Fixed Population, Varying Iterations ---")
 print(f"{'Max Iter':<12} | {'Avg Containers':<15} | {'Avg Obj Value':<15}")
@@ -213,7 +171,6 @@ for max_iter in max_iterations_list:
     runs = results['population_fixed'][max_iter]
     avg_containers = sum(r['num_containers'] for r in runs) / len(runs)
     avg_obj = sum(r['final_obj'] for r in runs) / len(runs)
-    std_obj = (sum((r['final_obj'] - avg_obj)**2 for r in runs) / len(runs))**0.5
     print(f"{max_iter:<12} | {avg_containers:<15.2f} | {avg_obj:<15.4f}")
 
 print("\n--- EKSPERIMEN 2: Fixed Iterations, Varying Population ---")
@@ -223,7 +180,6 @@ for pop_size in population_sizes:
     runs = results['iteration_fixed'][pop_size]
     avg_containers = sum(r['num_containers'] for r in runs) / len(runs)
     avg_obj = sum(r['final_obj'] for r in runs) / len(runs)
-    std_obj = (sum((r['final_obj'] - avg_obj)**2 for r in runs) / len(runs))**0.5
     print(f"{pop_size:<12} | {avg_containers:<15.2f} | {avg_obj:<15.4f}")
 
 print("\n--- EKSPERIMEN 3: Pengaruh Mutation Rate ---")
@@ -233,5 +189,4 @@ for mut_rate in mutation_rates:
     runs = results['mutation_comparison'][mut_rate]
     avg_containers = sum(r['num_containers'] for r in runs) / len(runs)
     avg_obj = sum(r['final_obj'] for r in runs) / len(runs)
-    std_obj = (sum((r['final_obj'] - avg_obj)**2 for r in runs) / len(runs))**0.5
     print(f"{mut_rate:<12} | {avg_containers:<15.2f} | {avg_obj:<15.4f}")
