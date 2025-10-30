@@ -28,7 +28,7 @@ for run in range(3):
     visualize_pack(best_state, sizes, capacity, f"Best Packing Run {run+1}")
 
     print(f"Best Objective: {best_obj}")
-    print(f"Duration: {duration:.2f} seconds")
+    print(f"Durasi: {duration:.2f} detik")
     print(f"Frekuensi Stuck: {stuck_count}")
 
     # Plot objective vs iterasi
