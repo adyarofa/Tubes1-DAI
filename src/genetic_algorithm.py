@@ -162,3 +162,12 @@ def mutate(state, sizes, capacity, mutation_rate):
             new_state[c1_idx].append(item2_id)
             new_state[c2_idx].append(item1_id)
     return new_state
+
+# Print output
+def print_output(state, sizes, capacity):
+    print(f"Total Kontainer Digunakan: {len(state)}")
+    for i, bin in enumerate(state, 1):
+        total = sum(sizes[item] for item in bin)
+        print(f"{i}. Kontainer {i} (Total: {total}/{capacity}):")
+        for item in bin:
+            print(f"   - {item} ({sizes[item]})")
