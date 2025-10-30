@@ -19,11 +19,11 @@ Dalam penyelesaian Bin Packing Problem, tujuan utama yang ingin dicapai adalah m
 ## Cara Menjalanan Kode Secara Lokal 
 1. Lakukan *clone repository*
 ```sh
-  git clone https://https://github.com/adyarofa/Tubes1-DAI
+  git clone https://github.com/adyarofa/IF3070_Tubes1_Cimolite
 ```
 2. Buka folder hasil *clone*
 ```sh
-  cd Tubes1-DAI
+  cd IF3070_Tubes1_Cimolite
 ```
 3. Buka folder dan src folder
 ```sh
