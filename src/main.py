@@ -2,7 +2,7 @@ import json
 from first_fit import *
 from objective_function import *
 from visualize import *
-from SimulatedAnnealing import *
+from simulated_annealing import *
 
 # Load data dari JSON file, diubah jadi format yang sesuai
 with open("kontainer.json") as file:
