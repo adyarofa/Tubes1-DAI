@@ -1,9 +1,6 @@
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 
-from matplotlib import patches
-import matplotlib.pyplot as plt
-
 def visualize_pack(state, sizes, capacity, title="Packing Visualization"):
     num_bins = len(state)
     
