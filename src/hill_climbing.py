@@ -81,9 +81,7 @@ def steepest_ascent_hc(sizes, initial_state, capacity):
             break
     end_time = time.process_time()
     duration = end_time - start_time
-    print(f"Total Iterasi: {iteration_count}")
-    print(f"Durasi Pencarian: {duration:.4f} detik")
-    return current_state, objectives_history, success_objectives_history
+    return current_state, objectives_history, success_objectives_history, iteration_count, duration
 
 # Fungsi neighbor acak untuk Stochastic Hill Climbing
 def random_get_neighbor(state):
@@ -141,9 +139,7 @@ def stochastic_hc(sizes, initial_state, capacity, max_repeats=100):
             print(f"[{iteration_count}] Pindah. Skor Baru: {current_heu}")
     end_time = time.process_time()
     duration = end_time - start_time
-    print(f"Total Iterasi: {iteration_count}")
-    print(f"Durasi Pencarian: {duration:.4f} detik")
-    return current_state, objectives_history, success_objectives_history
+    return current_state, objectives_history, success_objectives_history, iteration_count, duration
 
 def sideways_move_hc(sizes, initial_state, capacity, max_repeats=10):
     current_state = copy.deepcopy(initial_state)
@@ -201,9 +197,7 @@ def sideways_move_hc(sizes, initial_state, capacity, max_repeats=10):
             break
     end_time = time.process_time()
     duration = end_time - start_time
-    print(f"Total Iterasi: {iteration_count}")
-    print(f"Durasi Pencarian: {duration:.4f} detik")
-    return current_state, objectives_history, success_objectives_history
+    return current_state, objectives_history, success_objectives_history, iteration_count, duration
 
 def random_state(sizes, capacity):
     item_ids = list(sizes.keys())
@@ -258,8 +252,6 @@ def random_restart_hc(sizes, initial_state, capacity, max_restarts=10):
             break
     end_time = time.process_time()
     duration = end_time - start_time
-    print(f"Total Iterasi: {iteration_count}")
-    print(f"Durasi Pencarian: {duration:.4f} detik")
     return current_state, objectives_history, success_objectives_history
 
 # Print output
