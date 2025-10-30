@@ -1,21 +1,17 @@
-def first_fit(kapasitas, barang):
-    kontainer = []
-    kapasitas_kontainer = []
-    kapasitas_kontainer.append(0)
-    kontainer.append([])
+def first_fit(capacity, sizes):
+    container = [[]]
+    capacity_container = [0]
     curr_container = 1
-    for item in barang:
+    for id, size in sizes.items():
         dapat_container = False
         for i in range(curr_container):
-            if(kapasitas_kontainer[i]+item[1]<=kapasitas):
+            if(capacity_container[i]+size<=capacity):
                 dapat_container = True
-                kapasitas_kontainer[i]+=item[1]
-                kontainer[i].append(item[0])
+                capacity_container[i]+=size
+                container[i].append(id)
                 break
         if(not dapat_container):
             curr_container+=1
-            kapasitas_kontainer.append(0)
-            kontainer.append([])
-            kapasitas_kontainer[curr_container-1]+=item[1]
-            kontainer[curr_container-1].append(item[0])
-    return curr_container, kontainer, kapasitas_kontainer
+            capacity_container.append(size)
+            container.append([id])
+    return container

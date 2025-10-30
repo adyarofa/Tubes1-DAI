@@ -1,17 +1,10 @@
-import json
 import random
 import math
 import copy
-import matplotlib.pyplot as plt
 import time
 from first_fit import *
 from objective_function import *
-
-# Hitung objective dari state
-def calculate_objective(state, sizes, capacity):
-    num_bins = len(state)
-    bin_sizes = [sum(sizes[item] for item in bin) for bin in state]
-    return obj_function(capacity, num_bins, bin_sizes)
+from visualize import *
 
 # Fungsi neighbor
 def get_neighbor(state, sizes, capacity):
@@ -48,6 +41,7 @@ def get_neighbor(state, sizes, capacity):
 
 # Simulated annealing
 def simulated_annealing(initial_state, sizes, capacity, max_iter=1000, initial_temp=100, cooling_rate=0.99):
+    start_time = time.time()
     current_state = initial_state
     current_obj = calculate_objective(current_state, sizes, capacity)
     best_state = copy.deepcopy(current_state)
@@ -94,7 +88,8 @@ def simulated_annealing(initial_state, sizes, capacity, max_iter=1000, initial_t
         if temp < 1:
             break
 
-    return best_state, best_obj, objectives, probabilities, stuck_count
+    duration = time.time() - start_time
+    return best_state, best_obj, objectives, probabilities, stuck_count, duration
 
 # Print output
 def print_output(state, sizes, capacity):
@@ -104,70 +99,3 @@ def print_output(state, sizes, capacity):
         print(f"{i}. Kontainer {i} (Total: {total}/{capacity}):")
         for item in bin:
             print(f"   - {item} ({sizes[item]})")
-
-# Visualisasi
-def visualize(state, sizes, capacity, title="Packing Visualization"):
-    fig, axs = plt.subplots(1, len(state), figsize=(len(state)*3, 5))
-    if len(state) == 1:
-        axs = [axs]
-    for i, bin in enumerate(state):
-        items = sorted(bin, key=lambda x: sizes[x], reverse=True)
-        bottom = 0
-        for item in items:
-            axs[i].bar(1, sizes[item], bottom=bottom)
-            bottom += sizes[item]
-            axs[i].text(1, bottom - sizes[item]/2, item, ha='center')
-        axs[i].set_ylim(0, capacity)
-        axs[i].set_title(f"Bin {i+1}\nTotal: {bottom}")
-        axs[i].set_xticks([])
-    plt.suptitle(title)
-    plt.show()
-
-# Main
-file_path = "src/kontainer.json"
-with open(file_path) as file:
-    obj = json.load(file)
-capacity = int(obj["kapasitas_kontainer"])
-barang_dict = {item["id"]: item["ukuran"] for item in obj["barang"]}
-barang_list = list(barang_dict.items())
-
-# Jalankan 3 kali
-results = []
-for run in range(3):
-    print(f"\nRun {run+1}:")
-    start_time = time.time()
-
-    # Initial state
-    _, initial_state, _ = first_fit(capacity, barang_list)
-    print("Initial State:")
-    print_output(initial_state, barang_dict, capacity)
-    visualize(initial_state, barang_dict, capacity, f"Initial Packing Run {run+1}")
-
-    # Run SA
-    best_state, best_obj, objectives, probabilities, stuck_count = simulated_annealing(initial_state, barang_dict, capacity)
-
-    duration = time.time() - start_time
-
-    print("\nBest State:")
-    print_output(best_state, barang_dict, capacity)
-    visualize(best_state, barang_dict, capacity, f"Best Packing Run {run+1}")
-
-    print(f"Best Objective: {best_obj}")
-    print(f"Duration: {duration:.2f} seconds")
-    print(f"Frekuensi Stuck: {stuck_count}")
-
-    # Plot objective vs iterasi
-    plt.plot(objectives)
-    plt.title(f"Objective Function over Iterations Run {run+1}")
-    plt.xlabel("Iteration")
-    plt.ylabel("Objective Value")
-    plt.show()
-
-    # Plot e^(deltaE/T) vs iterasi
-    plt.plot(probabilities)
-    plt.title(f"e^(deltaE/T) over Iterations Run {run+1}")
-    plt.xlabel("Iteration")
-    plt.ylabel("Probability")
-    plt.show()
-
-    results.append((best_obj, duration, stuck_count))
