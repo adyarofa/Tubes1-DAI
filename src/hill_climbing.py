@@ -115,6 +115,7 @@ def random_get_neighbor(state):
     return new_state
 
 def stochastic_hc(sizes, initial_state, capacity, max_repeats=100):
+    print(f"Maksimum pengambilan neighbor state random: {max_repeats}")
     current_state = copy.deepcopy(initial_state)
     current_heu = calculate_objective(initial_state, sizes, capacity)
     print(current_heu)
@@ -142,6 +143,7 @@ def stochastic_hc(sizes, initial_state, capacity, max_repeats=100):
     return current_state, objectives_history, success_objectives_history, iteration_count, duration
 
 def sideways_move_hc(sizes, initial_state, capacity, max_repeats=10):
+    print(f"Maksimum gerakan samping: {max_repeats}")
     current_state = copy.deepcopy(initial_state)
     prev_state = copy.deepcopy(initial_state)
     current_heu = calculate_objective(initial_state, sizes, capacity)
@@ -215,6 +217,7 @@ def random_state(sizes, capacity):
     return state
 
 def random_restart_hc(sizes, initial_state, capacity, max_restarts=10):
+    print(f"Maksimum pengulangan saat di local optimum: {max_restarts}")
     current_state = copy.deepcopy(initial_state)
     current_heu = calculate_objective(initial_state, sizes, capacity)
     print(current_heu)

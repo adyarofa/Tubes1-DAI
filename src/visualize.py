@@ -58,15 +58,11 @@ def plot_any(any, text, x_label, y_label):
 
 def plot_ga_convergence(success_objectives_history, avg_history, worst_history, title="GA: Objective Function vs Generasi"):
     plt.style.use('default')
-    
     iterations = range(len(success_objectives_history))
-    
     plt.figure(figsize=(14, 6))
-    
-    plt.plot(iterations, success_objectives_history, 'go', markersize=4, label='Best (Min)', alpha=0.7)
-    plt.plot(iterations, avg_history, 'o', color='orange', markersize=4, label='Average', alpha=0.7)
-    plt.plot(iterations, worst_history, 'ro', markersize=4, label='Worst (Max)', alpha=0.7)
-    
+    plt.plot(iterations, success_objectives_history, 'go', label='Best (Min)', alpha=0.7)
+    plt.plot(iterations, avg_history, 'o', color='orange', label='Average', alpha=0.7)
+    plt.plot(iterations, worst_history, 'ro', label='Worst (Max)', alpha=0.7)
     plt.xlabel('Generasi', fontsize=12)
     plt.ylabel('Objective Value', fontsize=12)
     plt.title(title, fontsize=14)
@@ -77,15 +73,11 @@ def plot_ga_convergence(success_objectives_history, avg_history, worst_history, 
 
 def plot_ga_convergence_line(success_objectives_history, avg_history, worst_history, title="GA: Objective Function vs Iterasi"):
     plt.style.use('default')
-    
     iterations = range(len(success_objectives_history))
-    
     plt.figure(figsize=(12, 6))
-    
-    plt.plot(iterations, success_objectives_history, 'g-', linewidth=2, label='Best (Min)', marker='o', markersize=3, alpha=0.8)
-    plt.plot(iterations, avg_history, '-', color='orange', linewidth=2, label='Average', marker='s', markersize=3, alpha=0.8)
-    plt.plot(iterations, worst_history, 'r-', linewidth=2, label='Worst (Max)', marker='^', markersize=3, alpha=0.8)
-    
+    plt.plot(iterations, success_objectives_history, 'g-', linewidth=2, label='Best (Min)', alpha=0.8)
+    plt.plot(iterations, avg_history, '-', color='orange', linewidth=2, label='Average', alpha=0.8)
+    plt.plot(iterations, worst_history, 'r-', linewidth=2, label='Worst (Max)', alpha=0.8)
     plt.xlabel('Iterasi', fontsize=12)
     plt.ylabel('Objective Value', fontsize=12)
     plt.title(title, fontsize=14, fontweight='bold')
