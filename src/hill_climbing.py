@@ -252,7 +252,7 @@ def random_restart_hc(sizes, initial_state, capacity, max_restarts=10):
             break
     end_time = time.process_time()
     duration = end_time - start_time
-    return current_state, objectives_history, success_objectives_history
+    return current_state, objectives_history, success_objectives_history, iteration_count, duration
 
 # Print output
 def print_output(state, sizes, capacity):

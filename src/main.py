@@ -25,6 +25,6 @@ for i in range(3):
     print(f"Best Objective: {calculate_objective(state, sizes, capacity)}")
     print(f"Durasi: {duration:.2f} detik")
     print(f"Total Iterasi: {iteration_count}")
-    plot_any(objectives, f"Objective Function over All Successors in Run {i+1}", "Successors")
+    plot_any(objectives, f"Objective Function over All Successors in Run {i+1}", "Successors", "Objective Value")
     if(len(success_objectives)>1):
-        plot_any(success_objectives, f"Best Objective Function over Iterations Run {i+1}", "Iterations")
+        plot_any(success_objectives, f"Best Objective Function over Iterations Run {i+1}", "Iterations", "Objective Value")
