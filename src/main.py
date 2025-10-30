@@ -1,7 +1,7 @@
 import json
-from first_fit import first_fit
-from objective_function import calculate_objective
-from genetic_algorithm import genetic_algorithm
+from first_fit import *
+from objective_function import *
+from genetic_algorithm import *
 from visualize import *
 
 with open("kontainer.json") as file:
@@ -42,6 +42,7 @@ for max_iter in max_iterations_list:
         best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm(sizes, state, capacity, population_size=fixed_population, max_iterations=max_iter, mutation_rate=mutation_rates[0])
         print("\nBest State:")
         print(best_state)
+        state = best_state
         final_obj = calculate_objective(best_state, sizes, capacity)
         print(f"Final Objective: {final_obj:.4f}")
         run_results.append({
@@ -81,6 +82,7 @@ for pop_size in population_sizes:
         best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm(sizes, state, capacity, population_size=pop_size, max_iterations=fixed_iterations, mutation_rate=mutation_rates[0])
         print("\nBest State:")
         print(best_state)
+        state = best_state
         final_obj = calculate_objective(best_state, sizes, capacity)
         print(f"Final Objective: {final_obj:.4f}")
         run_results.append({
@@ -115,19 +117,12 @@ for mut_rate in mutation_rates:
         print(state)
         initial_obj = calculate_objective(state, sizes, capacity)
         print(f"Initial Objective: {initial_obj:.4f}")
-        
-        best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm(
-            sizes, state, capacity,
-            population_size=fixed_population,
-            max_iterations=fixed_iterations,
-            mutation_rate=mut_rate
-        )
-        
+        best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm( sizes, state, capacity, population_size=fixed_population, max_iterations=fixed_iterations, mutation_rate=mut_rate)
         print("\nBest State:")
         print(best_state)
+        state = best_state
         final_obj = calculate_objective(best_state, sizes, capacity)
         print(f"Final Objective: {final_obj:.4f}")
-        
         run_results.append({
             'initial_state': state,
             'final_state': best_state,
@@ -139,19 +134,12 @@ for mut_rate in mutation_rates:
             'avg_objectives': avg_objectives,
             'worst_objectives': worst_objectives
         })
-        
         if run == 0:
-            visualize_pack(state, sizes, capacity, 
-                     f"Initial Packing (MutRate={mut_rate})")
-            visualize_pack(best_state, sizes, capacity, 
-                     f"Best Packing (MutRate={mut_rate})")
+            visualize_pack(state, sizes, capacity, f"Initial Packing (MutRate={mut_rate})")
+            visualize_pack(best_state, sizes, capacity, f"Best Packing (MutRate={mut_rate})")
             plot_any(objectives, "Objective Function over Generations", "Generation", "Objective Value")
-            plot_ga_convergence(success_objectives, avg_objectives, worst_objectives,
-                              f"GA Convergence - Scatter (MutRate={mut_rate})")
-            
-            plot_ga_convergence_line(success_objectives, avg_objectives, worst_objectives,
-                                    f"GA Convergence - Line (MutRate={mut_rate})")
-    
+            plot_ga_convergence(success_objectives, avg_objectives, worst_objectives, f"GA Convergence - Scatter (MutRate={mut_rate})")
+            plot_ga_convergence_line(success_objectives, avg_objectives, worst_objectives, f"GA Convergence - Line (MutRate={mut_rate})")
     results['mutation_comparison'][mut_rate] = run_results
 
 print("SUMMARY HASIL EKSPERIMEN")
