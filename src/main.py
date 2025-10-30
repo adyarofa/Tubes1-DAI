@@ -35,7 +35,6 @@ for max_iter in max_iterations_list:
     run_results = []
     for run in range(num_runs):
         print(f"\n--- Run {run+1}/{num_runs} ---")
-        state = first_fit(capacity, sizes)
         print("Initial State:")
         print(state)
         initial_obj = calculate_objective(state, sizes, capacity)
@@ -79,13 +78,11 @@ for pop_size in population_sizes:
         print(state)
         initial_obj = calculate_objective(state, sizes, capacity)
         print(f"Initial Objective: {initial_obj:.4f}")
-
         best_state, objectives, success_objectives, avg_objectives, worst_objectives = genetic_algorithm(sizes, state, capacity, population_size=pop_size, max_iterations=fixed_iterations, mutation_rate=mutation_rates[0])
         print("\nBest State:")
         print(best_state)
         final_obj = calculate_objective(best_state, sizes, capacity)
         print(f"Final Objective: {final_obj:.4f}")
-        
         run_results.append({
             'initial_state': state,
             'final_state': best_state,
@@ -97,14 +94,12 @@ for pop_size in population_sizes:
             'avg_objectives': avg_objectives,
             'worst_objectives': worst_objectives
         })
-        
         if run == 0:
             visualize_pack(state, sizes, capacity, f"Initial Packing (Pop={pop_size}, Iter={fixed_iterations})")
             visualize_pack(best_state, sizes, capacity, f"Best Packing (Pop={pop_size}, Iter={fixed_iterations})")
             plot_any(objectives, "Objective Function over Generations", "Generation", "Objective Value")
             plot_ga_convergence(success_objectives, avg_objectives, worst_objectives, f"GA Convergence - Scatter (Pop={pop_size}, Iter={fixed_iterations})")
             plot_ga_convergence_line(success_objectives, avg_objectives, worst_objectives, f"GA Convergence - Line (Pop={pop_size}, Iter={fixed_iterations})")
-    
     results['iteration_fixed'][pop_size] = run_results
 
 print("EKSPERIMEN 3: Pengaruh Mutation Rate")
@@ -116,9 +111,6 @@ for mut_rate in mutation_rates:
     run_results = []
     for run in range(num_runs):
         print(f"\n--- Run {run+1}/{num_runs} ---")
-        
-        state = first_fit(capacity, sizes)
-        
         print("Initial State:")
         print(state)
         initial_obj = calculate_objective(state, sizes, capacity)
