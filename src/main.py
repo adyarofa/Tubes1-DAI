@@ -1,6 +1,8 @@
 import json
 from first_fit import *
 from objective_function import *
+from visualize import *
+from simulated_annealing import *
 from hill_climbing import *
 from visualize import *
 
@@ -14,6 +16,28 @@ sizes = {item["id"]: item["ukuran"] for item in obj["barang"]}
 state = first_fit(capacity, sizes)
 print(state)
 
+for run in range(3):
+    # Initial state
+    print("Initial State:")
+    print_output(state, sizes, capacity)
+    visualize_pack(state, sizes, capacity, f"Initial Packing Run {run+1}")
+
+    # Run SA
+    best_state, best_obj, objectives, probabilities, stuck_count, duration = simulated_annealing(state, sizes, capacity)
+
+    print("\nBest State:")
+    print_output(best_state, sizes, capacity)
+    visualize_pack(best_state, sizes, capacity, f"Best Packing Run {run+1}")
+
+    print(f"Best Objective: {best_obj}")
+    print(f"Durasi: {duration:.2f} detik")
+    print(f"Frekuensi Stuck: {stuck_count}")
+
+    # Plot objective vs iterasi
+    plot_any(objectives, f"Objective Function over Iterations Run {run+1}", "Iteration", "Objective Value")
+
+    # Plot e^(deltaE/T) vs iterasi
+    plot_any(probabilities, f"e^(deltaE/T) over Iterations Run {run+1}", "Iteration", "Probability")
 for i in range(3):
     print("Initial State:")
     print_output(state, sizes, capacity)
