@@ -1,8 +1,8 @@
 import json
-from first_fit import first_fit
-from objective_function import calculate_objective
-from hill_climbing import steepest_ascent_hc, stochastic_hc, sideways_move_hc, random_restart_hc
-from visualize import visualize, plot_objectives
+from first_fit import *
+from objective_function import *
+from hill_climbing import *
+from visualize import *
 
 # Load data dari JSON file, diubah jadi format yang sesuai
 with open("kontainer.json") as file:
@@ -18,12 +18,12 @@ for i in range(3):
     print("Initial State:")
     print(state)
     print(calculate_objective(state, sizes, capacity))
-    visualize(state, sizes, capacity, f"Initial Packing Run {i+1}")
+    visualize_pack(state, sizes, capacity, f"Initial Packing Run {i+1}")
     state, objectives, success_objectives = random_restart_hc(sizes, state, capacity)
     print("Best State:")
     print(state)
     print(calculate_objective(state, sizes, capacity))
-    visualize(state, sizes, capacity, f"Best Packing Run {i+1}")
-    plot_objectives(objectives, f"Objective Function over All Successors in Run {i+1}", "Successors")
+    visualize_pack(state, sizes, capacity, f"Best Packing Run {i+1}")
+    plot_any(objectives, f"Objective Function over All Successors in Run {i+1}", "Successors")
     if(len(success_objectives)>1):
-        plot_objectives(success_objectives, f"Best Objective Function over Iterations Run {i+1}", "Iterations")
+        plot_any(success_objectives, f"Best Objective Function over Iterations Run {i+1}", "Iterations")

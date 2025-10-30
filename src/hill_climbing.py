@@ -261,3 +261,12 @@ def random_restart_hc(sizes, initial_state, capacity, max_restarts=10):
     print(f"Total Iterasi: {iteration_count}")
     print(f"Durasi Pencarian: {duration:.4f} detik")
     return current_state, objectives_history, success_objectives_history
+
+# Print output
+def print_output(state, sizes, capacity):
+    print(f"Total Kontainer Digunakan: {len(state)}")
+    for i, bin in enumerate(state, 1):
+        total = sum(sizes[item] for item in bin)
+        print(f"{i}. Kontainer {i} (Total: {total}/{capacity}):")
+        for item in bin:
+            print(f"   - {item} ({sizes[item]})")

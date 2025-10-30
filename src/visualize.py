@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 
-def visualize(state, sizes, capacity, title="Packing Visualization"):
+def visualize_pack(state, sizes, capacity, title="Packing Visualization"):
     fig, axs = plt.subplots(1, len(state), figsize=(len(state)*3, 5))
     if len(state) == 1:
         axs = [axs]
@@ -17,9 +17,9 @@ def visualize(state, sizes, capacity, title="Packing Visualization"):
     plt.suptitle(title)
     plt.show()
 
-def plot_objectives(objectives, text, x_label):
-    plt.plot(objectives)
+def plot_any(any, text, x_label, y_label):
+    plt.plot(any)
     plt.title(text)
     plt.xlabel(x_label)
-    plt.ylabel("Objective Value")
+    plt.ylabel(y_label)
     plt.show()
