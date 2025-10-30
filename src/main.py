@@ -9,10 +9,6 @@ with open("kontainer.json") as file:
 capacity = int(obj["kapasitas_kontainer"])
 sizes = {item["id"]: item["ukuran"] for item in obj["barang"]}
 
-print("="*80)
-print("GENETIC ALGORITHM - BIN PACKING PROBLEM")
-print("="*80)
-
 state = first_fit(capacity, sizes)
 print("\nFirst Fit Initial Solution:")
 print(state)
@@ -29,17 +25,13 @@ results = {
     'mutation_comparison': {} 
 }
 
-print("\n" + "="*80)
 print("EKSPERIMEN 1: Fixed Population Size, Varying Max Iterations")
-print("="*80)
 fixed_population = population_sizes[1] 
 print(f"Fixed Population Size: {fixed_population}")
 print(f"Fixed Mutation Rate: {mutation_rates[0]}")
 
 for max_iter in max_iterations_list:
-    print(f"\n{'='*60}")
     print(f"Max Iterations: {max_iter}")
-    print(f"{'='*60}")
     
     run_results = []
     
@@ -91,9 +83,7 @@ for max_iter in max_iterations_list:
     
     results['population_fixed'][max_iter] = run_results
 
-print("\n" + "="*80)
 print("EKSPERIMEN 2: Fixed Max Iterations, Varying Population Size")
-print("="*80)
 fixed_iterations = max_iterations_list[1]  # 100
 print(f"Fixed Max Iterations: {fixed_iterations}")
 print(f"Fixed Mutation Rate: {mutation_rates[0]}")
@@ -153,9 +143,7 @@ for pop_size in population_sizes:
     
     results['iteration_fixed'][pop_size] = run_results
 
-print("\n" + "="*80)
 print("EKSPERIMEN 3: Pengaruh Mutation Rate")
-print("="*80)
 print(f"Fixed Population Size: {fixed_population}")
 print(f"Fixed Max Iterations: {fixed_iterations}")
 
@@ -247,7 +235,3 @@ for mut_rate in mutation_rates:
     avg_obj = sum(r['final_obj'] for r in runs) / len(runs)
     std_obj = (sum((r['final_obj'] - avg_obj)**2 for r in runs) / len(runs))**0.5
     print(f"{mut_rate:<12} | {avg_containers:<15.2f} | {avg_obj:<15.4f}")
-
-print("\n" + "="*80)
-print("EKSPERIMEN SELESAI")
-print("="*80)
